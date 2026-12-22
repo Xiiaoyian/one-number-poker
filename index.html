@@ -6,6 +6,8 @@
   <meta name="description" content="Learn poker mathematics one number at a time. Beginner-friendly lessons on pot odds, equity, probability and expected value.">
   <meta name="theme-color" content="#F5F1E8">
   <title>One Number Poker | Learn the Maths</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="apple-touch-icon" href="logo.png">
   <style>
     :root {
       --cream: #F5F1E8;
@@ -31,11 +33,7 @@
       padding: 22px 0; border-bottom: 1px solid var(--line);
     }
     .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-    .mark {
-      width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center;
-      background: var(--ink); color: var(--cream); font-size: 27px; font-weight: 900;
-      line-height: 1;
-    }
+    .mark { height: 46px; width: auto; display: block; }
     .brand-name { font-size: 13px; font-weight: 900; letter-spacing: .11em; }
     .tag {
       border: 1px solid var(--line); border-radius: 999px; padding: 7px 11px;
@@ -104,12 +102,37 @@
       .brand-name { font-size: 11px; }
       .topic { min-height: 185px; padding: 17px; }
     }
+    /* ADDED: worked hand, calculators, Instagram */
+    .hand { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 32px; margin-bottom: 22px; font-size: 13px; font-weight: 750; }
+    .hand div { display: flex; align-items: center; gap: 7px; }
+    .hand div > span:first-child { margin-right: 5px; }
+    .card {
+      width: 42px; height: 54px; display: grid; place-items: center; border-radius: 8px;
+      background: var(--white); border: 1px solid var(--line); font-size: 17px; font-weight: 850;
+    }
+    .card.red { color: var(--red); }
+    .example .number { margin-bottom: 0; }
+    .example .topic p { font-size: 13px; }
+    .example .topic .sum { margin-top: auto; padding-top: 14px; color: var(--ink); font-weight: 800; }
+    .result { margin: 14px 0 0; font-size: 14px; }
+    .tools { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .tool { padding: 26px; border-radius: 14px; background: var(--white); border: 1px solid var(--line); }
+    .tool h3 { margin: 0; font-size: 17px; }
+    .tool output { display: block; margin: 10px 0 6px; font-size: 58px; line-height: 1; font-weight: 950; letter-spacing: -.06em; color: var(--red); }
+    .tool .have { color: var(--navy); }
+    .tool p { margin: 0; color: var(--muted); font-size: 13px; }
+    .tool label { display: flex; justify-content: space-between; margin-top: 18px; font-size: 13px; font-weight: 800; }
+    .tool input { width: 100%; height: 32px; margin: 0; accent-color: var(--ink); cursor: pointer; }
+    .follow { text-align: center; padding-top: 0; }
+    .follow p { margin: 10px 0 0; color: var(--muted); font-size: 15px; }
+    @media (max-width: 760px) { .tools { grid-template-columns: 1fr; } }
+    @media (max-width: 560px) { .example .grid { grid-template-columns: 1fr; } .example .topic { min-height: 0; } }
   </style>
 </head>
 <body>
   <header class="wrap">
     <a class="brand" href="#" aria-label="One Number Poker home">
-      <span class="mark">1</span>
+      <img class="mark" src="logo.png" alt="" width="43" height="46">
       <span class="brand-name">ONE NUMBER POKER</span>
     </a>
     <span class="tag">POKER EDUCATION</span>
@@ -169,6 +192,80 @@
       </div>
     </section>
 
+    <!-- ADDED: worked example -->
+    <section class="section wrap example" id="example">
+      <div class="section-head">
+        <h2>Now with real numbers.</h2>
+        <p>The pot is 100 chips and your opponent bets 50. You need one more spade for a flush, with one card to come.</p>
+      </div>
+      <div class="hand">
+        <div><span>Your cards</span><span class="card">8♠</span><span class="card">7♠</span></div>
+        <div><span>The board</span><span class="card">A♠</span><span class="card red">K♦</span><span class="card">4♠</span><span class="card">2♣</span></div>
+      </div>
+      <div class="grid">
+        <article class="topic">
+          <div class="number">25%</div>
+          <h3>Pot Odds</h3>
+          <p>How often you need to win. You pay 50 for a final pot of 200.</p>
+          <p class="sum">50 ÷ 200 = 25%</p>
+        </article>
+        <article class="topic">
+          <div class="number">19.6%</div>
+          <h3>Equity</h3>
+          <p>How often you do win. 9 spades are left among 46 unseen cards.</p>
+          <p class="sum">9 ÷ 46 = 19.6%</p>
+        </article>
+        <article class="topic">
+          <div class="number">−10.9</div>
+          <h3>Expected Value</h3>
+          <p>Chips a call loses on average. You win 150 nine times and lose 50 the other 37.</p>
+          <p class="sum">(9 × 150 − 37 × 50) ÷ 46</p>
+        </article>
+        <article class="topic">
+          <div class="number">11.8%</div>
+          <h3>Probability</h3>
+          <p>A different spot: how often a pair like 7-7 finds another 7 on the flop.</p>
+          <p class="sum">About 1 flop in 8.5</p>
+        </article>
+      </div>
+      <p class="result"><strong>You need 25% but have 19.6%, so you fold.</strong> This assumes only a spade wins and nobody bets again.</p>
+    </section>
+
+    <!-- ADDED: calculators -->
+    <section class="section wrap" id="calculator" style="padding-top:0">
+      <div class="section-head">
+        <h2>Try it yourself.</h2>
+        <p>Move the sliders. If you have more than you need, calling makes chips over time.</p>
+      </div>
+      <div class="tools">
+        <div class="tool">
+          <h3>What you need</h3>
+          <output id="need" for="pot bet">25%</output>
+          <p id="needSum">50 ÷ (100 + 50 + 50)</p>
+          <label for="pot">Pot before the bet <span id="potValue">100</span></label>
+          <input type="range" id="pot" min="20" max="400" step="10" value="100">
+          <label for="bet">Your opponent bets <span id="betValue">50</span></label>
+          <input type="range" id="bet" min="10" max="400" step="10" value="50">
+        </div>
+        <div class="tool">
+          <h3>What you have</h3>
+          <output class="have" id="have" for="outs">19.6%</output>
+          <p id="haveSum">9 ÷ 46, with one card to come</p>
+          <label for="outs">Cards that make your hand (outs) <span id="outsValue">9</span></label>
+          <input type="range" id="outs" min="1" max="15" value="9">
+        </div>
+      </div>
+    </section>
+
+    <!-- ADDED: Instagram -->
+    <section class="section wrap follow" id="follow">
+      <h2>Get the next number.</h2>
+      <p>New lessons are posted as short videos on Instagram.</p>
+      <div class="actions">
+        <a class="button primary" href="https://www.instagram.com/1number.poker/" target="_blank" rel="noopener noreferrer">FOLLOW @1NUMBER.POKER ↗</a>
+      </div>
+    </section>
+
   </main>
 
   <footer class="wrap">
@@ -176,5 +273,24 @@
     <span>Educational content only. Play responsibly and follow local laws.</span>
   </footer>
   <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+  <script>
+    // ADDED: calculators. This runs again each time a slider moves.
+    const el = id => document.getElementById(id);
+    const percent = x => (x * 100).toFixed(1).replace(".0", "") + "%";
+    function updateNumbers() {
+      const pot = Number(el("pot").value), bet = Number(el("bet").value), outs = Number(el("outs").value);
+      el("potValue").textContent = pot;
+      el("betValue").textContent = bet;
+      el("outsValue").textContent = outs;
+      // Need: your call ÷ (pot + their bet + your call)
+      el("need").textContent = percent(bet / (pot + bet + bet));
+      el("needSum").textContent = `${bet} ÷ (${pot} + ${bet} + ${bet})`;
+      // Have: your outs ÷ the 46 cards you cannot see
+      el("have").textContent = percent(outs / 46);
+      el("haveSum").textContent = `${outs} ÷ 46, with one card to come`;
+    }
+    ["pot", "bet", "outs"].forEach(id => el(id).addEventListener("input", updateNumbers));
+    updateNumbers();
+  </script>
 </body>
 </html>
